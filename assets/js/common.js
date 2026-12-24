@@ -244,7 +244,7 @@ const SHELL_ICON = {
 };
 
 const SHELL_NAV = [
-  ["./", "home", "홈"], ["./ranking", "ranking", "랭킹"], ["./weekly", "weekly", "성장 기록"],
+  ["./maple", "home", "홈"], ["./ranking", "ranking", "랭킹"], ["./weekly", "weekly", "성장 기록"],
   ["./notice", "notice", "공지"], ["./tips", "tips", "공략"],
 ];
 const SHELL_CALC_NAV = [
@@ -288,7 +288,7 @@ function renderShell() {
     <div class="archive-ribbon" role="note">운영이 종료된 사이트예요. ${ARCHIVE_DATE}까지의 기록을 그대로 보관하고 있어요.</div>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="./">
+        <a class="brand" href="./maple">
           <span class="brand-mark">🍁</span>
           <span class="brand-text"><span class="brand-name">메이플키우기 라운지</span><span class="brand-sub">스카니아11 서버</span></span>
         </a>
@@ -311,7 +311,7 @@ function renderShell() {
       </div>
     </header>
     <nav class="mobile-dock" aria-label="모바일 빠른 메뉴">
-      <a href="./" ${page==='home'?'aria-current="page"':''}><span aria-hidden="true">⌂</span>홈</a>
+      <a href="./maple" ${page==='home'?'aria-current="page"':''}><span aria-hidden="true">⌂</span>홈</a>
       <a href="./ranking" ${page==='ranking'?'aria-current="page"':''}><span aria-hidden="true">▥</span>랭킹</a>
       <a href="./profile${user?'?n='+encodeURIComponent(user.character_name):''}" ${page==='profile'?'aria-current="page"':''}><span aria-hidden="true">⌕</span>내 캐릭터</a>
       <a href="./members" ${page==='members'?'aria-current="page"':''}><span aria-hidden="true">✓</span>길드원</a>
@@ -537,7 +537,7 @@ function requireLogin(page) {
 function logout() {
   sessionStorage.removeItem("user");
   sessionStorage.removeItem("token");
-  location.href = "./";
+  location.href = "./maple";
 }
 document.addEventListener("DOMContentLoaded", () => {
   const css = document.createElement("link"); css.rel="stylesheet"; css.href="./assets/css/lounge-upgrade.css?v=4"; if(!document.querySelector('link[href*="lounge-upgrade.css"]')) document.head.append(css);

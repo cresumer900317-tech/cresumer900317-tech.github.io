@@ -1,0 +1,380 @@
+@font-face {
+  font-family: GuildSerif;
+  src: url("noto-serif-kr-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: GuildSans;
+  src: url("pretendard-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: GuildSans;
+  src: url("pretendard-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: GuildSans;
+  src: url("pretendard-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bone: #f0e4cc;
+  --gold: #d2b681;
+  --iron: #080e16;
+  --serif: GuildSerif, serif;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body, h1, h2, h3, p, ol { margin: 0; }
+body {
+  background: var(--iron);
+  color: var(--bone);
+  font-family: GuildSans, sans-serif;
+  word-break: keep-all;
+}
+a { color: inherit; text-underline-offset: .3em; }
+button { padding: 0; border: 0; cursor: pointer; font: inherit; }
+:focus-visible { outline: 3px solid #ffe0a1; outline-offset: 5px; }
+
+/* The mace occupies x=32–52%, y=57–91% in the wide painting. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  align-items: center;
+  --size: min(28vw, 50svh, 620px);
+}
+.hero picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  background: #060c13;
+}
+.painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 26% top;
+}
+.hero picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #03070cd1 0%, #03091299 21%, transparent 39%),
+              linear-gradient(0deg, #02060b80, transparent 10%);
+}
+/* Keep the full height on panoramic screens. Continue only the distant trees. */
+@media (min-aspect-ratio: 16/9) {
+  .hero { grid-template-columns: min(54%, calc(100% - 108svh)) 1fr; }
+  .hero picture { background: #060c13 url("night-wide.webp") left center / cover no-repeat; }
+  .painting {
+    width: auto;
+    margin-left: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 17%);
+    mask-image: linear-gradient(90deg, transparent, black 17%);
+  }
+}
+@media (min-aspect-ratio: 5/2) {
+  .hero picture { background: #060c13; }
+  .hero picture::before {
+    content: "";
+    position: absolute;
+    inset: 0 70% 0 0;
+    background: url("night-wide.webp") left center / 350% auto;
+    -webkit-mask-image: linear-gradient(90deg, black, transparent);
+    mask-image: linear-gradient(90deg, black, transparent);
+  }
+}
+@media (orientation: landscape) and (max-aspect-ratio: 3/2) {
+  .hero { grid-template-columns: 37% 1fr; }
+  .hero .invite { width: min(96%, max(22vw, 208px)); }
+  .painting {
+    width: 115%;
+    height: auto;
+    margin-left: -5%;
+    -webkit-mask-image: linear-gradient(black 92%, transparent);
+    mask-image: linear-gradient(black 92%, transparent);
+  }
+  .hero picture { background: linear-gradient(155deg, #060a11 23%, #142131 60%, #090d14 85%); }
+}
+.domain { font: 800 1.04em var(--serif); letter-spacing: -.03em; }
+.intro {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+h1 { width: var(--size); font-weight: 400; }
+.edition {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  font: 800 calc(var(--size) * .088)/1 var(--serif);
+  letter-spacing: .18em;
+  margin-bottom: 4%;
+}
+.edition i, h2::before, h2::after {
+  content: "";
+  display: block;
+  width: 25%;
+  height: .42em;
+  margin: 0 .65em 0 .47em;
+  background: url("finial.svg") center / 100% 100% no-repeat;
+}
+.edition i:last-child, h2::after { transform: scaleX(-1); margin: 0 .47em; }
+.lettering { width: 100%; display: block; color: var(--bone); }
+.description {
+  margin-top: calc(var(--size) * .06);
+  font-size: clamp(15px, calc(var(--size) * .051), 28px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.55;
+  color: #eee9de;
+}
+.invite {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .62em;
+  width: min(88%, max(232px, var(--size) * .84));
+  min-height: max(54px, var(--size) * .1732);
+  margin-top: calc(var(--size) * .098);
+  padding: .34em .8em;
+  cursor: pointer;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: transparent;
+  color: var(--bone);
+  font-size: clamp(17px, calc(var(--size) * .055), 30px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.045em;
+  text-shadow: 0 1px 2px #320600;
+  transition: transform .16s;
+}
+.invite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("plate.webp") center / 100% 100% no-repeat,
+              linear-gradient(#801708, #64110a) center / 94% 84% no-repeat;
+  filter: saturate(.7) brightness(.92) drop-shadow(0 3px 1px #020305) drop-shadow(0 5px 6px #0008);
+  transition: filter .16s;
+}
+.invite svg { width: 1.22em; flex: none; fill: currentColor; }
+.invite span { min-width: 0; }
+button:active, .invite:active { transform: translateY(2px); }
+.more {
+  margin-top: calc(var(--size) * .042);
+  display: flex;
+  align-items: center;
+  gap: .62em;
+  justify-content: center;
+  min-height: 44px;
+  letter-spacing: -.035em;
+  color: #e1cfaf;
+  text-decoration: none;
+  font-size: clamp(14px, calc(var(--size) * .039), 20px);
+  font-weight: 500;
+}
+.more svg { width: .9em; color: var(--gold); }
+@media (hover: hover) {
+  button:hover::before, .invite:hover::before { filter: saturate(.86) brightness(1.08) drop-shadow(0 5px 5px #000a); }
+  a:not(.invite):hover { color: #fff0cd; text-decoration: underline; }
+}
+
+/* Iron rail with an inset lozenge between the forest and the guide. */
+#guide {
+  position: relative;
+  text-align: center;
+  padding: clamp(62px, 6vw, 114px) 5% clamp(74px, 7vw, 136px);
+  border-top: 5px double #796748;
+  background: linear-gradient(#070d158c, #111b2780 54%, #060b1299),
+              url("iron.svg") repeat, var(--iron);
+  box-shadow: inset 0 2px #020508, inset 0 3px #303236;
+}
+#guide::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 15px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #bea070;
+  background: #843427;
+  box-shadow: inset 0 0 0 4px #15171a, 0 0 0 3px #06090e, 0 0 0 4px #796445;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+#guide:focus { outline-offset: -6px; }
+h2, h3 { font-family: var(--serif); font-weight: 800; letter-spacing: -.05em; }
+h2 { display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: clamp(20px, 6vw, min(3vw + 13px, 44px)); }
+h2::before, h2::after { width: min(11vw, 116px); margin: 0 .65em; }
+h2::after { margin: 0 .65em; }
+ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1160px;
+  padding: 0;
+  margin: clamp(38px, 4vw, 68px) auto 0;
+  counter-reset: steps;
+  list-style: none;
+}
+li { padding: 0 7%; counter-increment: steps; }
+li + li { border-left: 1px solid #89735388; }
+li::before {
+  content: counter(steps, upper-roman);
+  display: block;
+  margin-bottom: 17px;
+  font: 800 26px/1 var(--serif);
+  color: var(--gold);
+}
+h3 { font-size: clamp(19px, 1.52vw, 25px); }
+li p { margin: .72em auto 0; max-width: 19em; line-height: 1.8; color: #c9cdd2; letter-spacing: -.025em; text-wrap: balance; }
+li p span { white-space: nowrap; }
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  padding: 32px 16px;
+  color: #b9bec5;
+  background: #06090e;
+  border-top: 1px solid #433d35;
+  font-size: 14px;
+}
+footer a { color: #d9c39c; }
+
+@media (orientation: portrait) {
+  :root { --mist: url("night-tablet.webp"); }
+  .hero {
+    --size: min(74vw, 32svh, 450px);
+    grid-template-columns: 100%;
+    grid-template-rows: 58svh auto;
+  }
+  .hero picture { background: #080e16 var(--mist) center bottom / 100% 100% no-repeat; }
+  .hero picture::after { background: linear-gradient(transparent 51%, #04091166 60%, #04091169 69%, #02050a40); }
+  .painting {
+    width: 100%;
+    margin: auto;
+    height: auto;
+    -webkit-mask-image: linear-gradient(black 69%, transparent 89%);
+    mask-image: linear-gradient(black 69%, transparent 89%);
+  }
+  .intro { grid-row: 2; padding: 0 0 3svh; }
+  .edition { font-size: calc(var(--size) * .101); margin-bottom: 2.8%; }
+  .description { margin-top: max(10px, var(--size) * .045); font-size: clamp(15px, 4.25vw, 22px); }
+  .invite {
+    width: min(83%, max(260px, var(--size) * 1.05));
+    min-height: max(54px, var(--size) * .2165);
+    font-size: clamp(18px, 5vw, 25px);
+    margin-top: clamp(15px, 2.9svh, 36px);
+  }
+  .more { margin-top: 7px; font-size: clamp(14px, 3.65vw, 18px); }
+}
+@media (orientation: portrait) and (min-aspect-ratio: 31/50) and (min-height: 701px) {
+  .hero { grid-template-rows: 60svh auto; }
+  .edition { position: relative; }
+  .edition::before {
+    content: "";
+    position: absolute;
+    inset: -1.2em -5%;
+    z-index: -1;
+    background: radial-gradient(ellipse, #040911c9 24%, transparent 70%);
+  }
+}
+/* Wider portrait windows need space at the sides without a second silhouette. */
+@media (orientation: portrait) and (min-aspect-ratio: 19/25) {
+  .hero picture { background: #060c13; }
+  .painting {
+    width: 75svh;
+    --edge-mask: linear-gradient(90deg, transparent, black 6%, black 93%, transparent),
+                 linear-gradient(black 55%, transparent 92%);
+    -webkit-mask-image: var(--edge-mask);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--edge-mask);
+    mask-composite: intersect;
+  }
+}
+@media (max-aspect-ratio: 31/50) {
+  :root { --mist: url("night-phone.webp"); }
+  .hero { grid-template-rows: min(55svh, 106vw) auto; --size: min(75vw, 34svh); }
+  .intro { padding-bottom: 2svh; }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  .hero { --size: min(71vw, 42svh); grid-template-rows: 55svh auto; }
+  .hero picture::after {
+    background: radial-gradient(ellipse 32% 8% at 50% 57%, #03070dc9 21%, transparent 100%),
+                linear-gradient(transparent 51%, #05091196 60%, #03081257);
+  }
+  .intro { padding-bottom: 5px; }
+  .invite { margin-top: 14px; }
+  .more { margin-top: 3px; }
+}
+@media (orientation: portrait) and (max-height: 590px) {
+  .hero { grid-template-rows: 54svh auto; }
+  .intro { padding-bottom: 0; }
+  .edition { font-size: calc(var(--size) * .088); margin-bottom: 1.6%; }
+  .description { margin-top: 5px; font-size: 15px; }
+  .invite { margin-top: 9px; }
+  .more { margin-top: 0; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero { --size: min(28vw, 45svh); }
+  .invite { width: min(86%, 228px); font-size: 16px; min-height: 44px; margin-top: 14px; }
+  .description { font-size: clamp(12px, 2.2vw, 15px); }
+  .more { margin-top: 0; font-size: 13px; }
+}
+@media (max-width: 850px) {
+  ol { max-width: 440px; grid-template-columns: 1fr; text-align: left; row-gap: 32px; }
+  li { padding: 0 0 0 48px; position: relative; }
+  li::before { position: absolute; left: 0; top: 3px; width: 34px; text-align: center; font-size: 22px; }
+  li + li { border: none; }
+  li p { margin: 6px 0 0; font-size: 15px; max-width: none; text-wrap: pretty; }
+  footer { flex-direction: column; font-size: 13px; gap: 2px; padding: 30px 16px 18px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  button, button::before, .invite, .invite::before { transition: none; }
+  button:active, .invite:active { transform: none; }
+}
+@media (forced-colors: active) {
+  .hero picture, button::before, .invite::before { display: none; }
+  .lettering { forced-color-adjust: none; color: CanvasText; fill: currentColor; }
+  .invite { background: ButtonFace; color: ButtonText; border: 2px solid; text-shadow: none; }
+}
+
+/* Keep the title below the raised hammer head. */
+@media (min-aspect-ratio: 3/2) and (min-height: 541px) {
+  .hero .intro { position: relative; top: 4.5svh; }
+}
+/* Two people fill the picture: on 16:10 and landscape tablets show its full width and let the stone fade out. */
+@media (orientation: landscape) and (max-aspect-ratio: 1777/1000) and (min-height: 541px) {
+  .painting {
+    width: 100%;
+    height: auto;
+    margin-left: 0;
+    -webkit-mask-image: linear-gradient(black 86%, transparent 99%);
+    mask-image: linear-gradient(black 86%, transparent 99%);
+  }
+  .hero picture { background: #04080e; }
+}
