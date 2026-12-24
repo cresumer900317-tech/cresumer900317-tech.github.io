@@ -109,23 +109,6 @@ button { padding: 0; border: 0; cursor: pointer; font: inherit; }
   }
   .hero picture { background: linear-gradient(155deg, #060a11 23%, #142131 60%, #090d14 85%); }
 }
-.signature {
-  position: absolute;
-  top: 0;
-  left: 4%;
-  display: flex;
-  gap: .78em;
-  align-items: center;
-  color: #e3d2b6;
-  font: 800 clamp(16px, 1.22vw, 24px)/1 var(--serif);
-  letter-spacing: -.06em;
-}
-.signature img, dialog img {
-  width: clamp(46px, 4.2vw, 86px);
-  height: auto;
-  filter: saturate(.72) brightness(.93) drop-shadow(0 3px 3px #000a);
-}
-.signature > span { padding-bottom: .83em; }
 .domain { font: 800 1.04em var(--serif); letter-spacing: -.03em; }
 .intro {
   grid-column: 1;
@@ -163,7 +146,7 @@ h1 { width: var(--size); font-weight: 400; }
   line-height: 1.55;
   color: #eee9de;
 }
-.invite, dialog button {
+.invite {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -186,7 +169,7 @@ h1 { width: var(--size); font-weight: 400; }
   text-shadow: 0 1px 2px #320600;
   transition: transform .16s;
 }
-.invite::before, dialog button::before {
+.invite::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -228,7 +211,7 @@ button:active, .invite:active { transform: translateY(2px); }
               url("iron.svg") repeat, var(--iron);
   box-shadow: inset 0 2px #020508, inset 0 3px #303236;
 }
-#guide::before, dialog::before {
+#guide::before {
   content: "";
   position: absolute;
   left: 50%;
@@ -279,21 +262,6 @@ footer {
   font-size: 14px;
 }
 footer a { color: #d9c39c; }
-dialog {
-  background: linear-gradient(#18212b, #0b1018 80%);
-  padding: 0 28px 43px;
-  border: 4px double #a28b64;
-  box-shadow: inset 0 0 0 5px #080b10, inset 0 0 0 6px #574b3b, 0 18px 64px #000c;
-  text-align: center;
-  color: var(--bone);
-  width: min(410px, 91%);
-  line-height: 1.65;
-  text-wrap: balance;
-}
-dialog::backdrop { background: #010409cf; }
-dialog img { width: 52px; margin-bottom: 18px; }
-dialog::before { top: auto; bottom: 6px; width: 10px; height: 10px; box-shadow: inset 0 0 0 2px #11151b; }
-dialog button { margin: 22px auto 0; width: 154px; min-height: 44px; font-size: 16px; }
 
 @media (orientation: portrait) {
   :root { --mist: url("night-tablet.webp"); }
@@ -301,16 +269,6 @@ dialog button { margin: 22px auto 0; width: 154px; min-height: 44px; font-size: 
     --size: min(74vw, 32svh, 450px);
     grid-template-columns: 100%;
     grid-template-rows: 58svh auto;
-  }
-  .signature { left: 5%; font-size: clamp(12px, 3vw, 16px); gap: .5em; }
-  .signature img { width: clamp(40px, 11vw, 66px); }
-  .signature > span { color: var(--bone); position: relative; }
-  .signature > span::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -2.8em -3em -2em;
-    background: radial-gradient(ellipse, #03080dc9 35%, transparent 71%);
   }
   .hero picture { background: #080e16 var(--mist) center bottom / 100% 100% no-repeat; }
   .hero picture::after { background: linear-gradient(transparent 51%, #04091166 60%, #04091169 69%, #02050a40); }
@@ -380,8 +338,6 @@ dialog button { margin: 22px auto 0; width: 154px; min-height: 44px; font-size: 
   .more { margin-top: 0; }
 }
 @media (orientation: landscape) and (max-height: 540px) {
-  .signature img { width: 9svh; }
-  .signature { font-size: 13px; }
   .hero { --size: min(28vw, 45svh); }
   .invite { width: min(86%, 228px); font-size: 16px; min-height: 44px; margin-top: 14px; }
   .description { font-size: clamp(12px, 2.2vw, 15px); }
@@ -402,9 +358,9 @@ dialog button { margin: 22px auto 0; width: 154px; min-height: 44px; font-size: 
   button:active, .invite:active { transform: none; }
 }
 @media (forced-colors: active) {
-  .hero picture, .signature img, button::before, .invite::before { display: none; }
+  .hero picture, button::before, .invite::before { display: none; }
   .lettering { forced-color-adjust: none; color: CanvasText; fill: currentColor; }
-  .invite, dialog button { background: ButtonFace; color: ButtonText; border: 2px solid; text-shadow: none; }
+  .invite { background: ButtonFace; color: ButtonText; border: 2px solid; text-shadow: none; }
 }
 
 /* Keep the title below the raised hammer head. */

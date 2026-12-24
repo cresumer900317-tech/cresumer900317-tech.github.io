@@ -25,10 +25,6 @@
         <source media="(orientation: portrait)" srcset="assets/warrior/night-tablet.webp">
         <img class="painting" src="assets/warrior/night-wide.webp" alt="" fetchpriority="high">
       </picture>
-      <div class="signature">
-        <img src="assets/warrior/standard.webp" width="280" height="411" alt="">
-        <span>친구들<span class="domain">.com</span></span>
-      </div>
       <div class="intro">
         <h1 id="name">
           <span class="edition"><i></i>poe2<i></i></span>
@@ -54,7 +50,7 @@
           </svg>
         </h1>
         <p class="description">Path of Exile 2를 같이 하는 길드예요.</p>
-        <a class="invite">
+        <a class="invite" href="https://discord.gg/eKhr3RPHC6">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20.32 4.37A19.79 19.79 0 0 0 15.44 2.85c-.21.38-.45.89-.62 1.29a18.27 18.27 0 0 0-5.64 0 13.23 13.23 0 0 0-.63-1.29 19.74 19.74 0 0 0-4.88 1.52C.59 8.96-.25 13.42.17 17.82a19.85 19.85 0 0 0 5.99 3.03c.48-.65.91-1.35 1.28-2.08a13 13 0 0 1-2.01-.96l.49-.39c3.87 1.79 8.07 1.79 11.95 0l.5.39c-.65.38-1.33.7-2.02.96.37.73.8 1.43 1.28 2.08a19.87 19.87 0 0 0 6-3.03c.49-5.1-.85-9.52-3.31-13.45ZM8.07 15.12c-1.17 0-2.13-1.09-2.13-2.42s.94-2.43 2.13-2.43c1.2 0 2.16 1.1 2.14 2.43 0 1.33-.94 2.42-2.14 2.42Zm7.84 0c-1.18 0-2.13-1.09-2.13-2.42s.93-2.43 2.13-2.43c1.19 0 2.15 1.1 2.13 2.43 0 1.33-.94 2.42-2.13 2.42Z"/>
           </svg>
@@ -87,35 +83,5 @@
     <p>길드원이 만든 비공식 페이지예요.</p>
     <a href="./maple">예전 메이플키우기 라운지 기록 보기</a>
   </footer>
-  <dialog aria-labelledby="notice">
-    <img src="assets/warrior/standard.webp" alt="" width="48" height="70">
-    <p id="notice">디스코드 초대 주소를 준비하고 있어요.</p>
-    <form method="dialog"><button autofocus>닫기</button></form>
-  </dialog>
-  <script>
-    const INVITE = "https://discord.gg/eKhr3RPHC6";
-    const invite = document.querySelector(".invite");
-    if (INVITE) {
-      invite.href = INVITE;
-    } else {
-      const dialog = document.querySelector("dialog");
-      invite.setAttribute("role", "button");
-      invite.setAttribute("aria-haspopup", "dialog");
-      invite.tabIndex = 0;
-      invite.addEventListener("click", () => dialog.showModal());
-      invite.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          if (!event.repeat) invite.click();
-        }
-      });
-      dialog.addEventListener("click", event => {
-        if (event.target !== dialog) return;
-        const box = dialog.getBoundingClientRect();
-        if (event.clientX < box.left || event.clientX > box.right ||
-            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-      });
-    }
-  </script>
 </body>
 </html>
