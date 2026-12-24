@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   main.innerHTML = `
     <section class="section" style="padding-top:28px">
       <div class="container">
-        <a class="section-link" href="./maple" style="margin-bottom:14px">${AR_BACK} 홈으로</a>
+        <a class="section-link" href="./" style="margin-bottom:14px">${AR_BACK} 홈으로</a>
         <div class="section-head" style="margin-top:6px">
           <div>
             <span class="section-eyebrow">GUILD ACTIVITY</span>
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     <footer class="footer"><div class="container footer-inner">
       <div class="footer-brand">메이플키우기 라운지 · 스카니아11 서버</div>
-      <div class="footer-links"><a href="./maple">홈</a><a href="./ranking">서버 랭킹</a><a href="./level-calc">계산기</a></div>
+      <div class="footer-links"><a href="./">홈</a><a href="./ranking">서버 랭킹</a><a href="./level-calc">계산기</a></div>
       <div class="footer-copy">© ${new Date().getFullYear()} 메이플키우기 라운지 · 운영 친구패밀리.</div>
     </div></footer>`;
 });
